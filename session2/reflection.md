@@ -1,0 +1,10 @@
+# Session 2 Reflection
+
+## Q1. How do Issues and pull requests together support change control?
+An Issue establishes why a change is needed by recording its context, expected outcome, and checkable acceptance criteria before any files are modified. A pull request then links the actual branch and commits to that Issue—for example, referencing `#1` in commits and adding `Closes #1` in the pull request description—so the change can be inspected before entering `main`. Once the pull request is reviewed and merged, GitHub automatically closes the linked Issue and preserves the full history from request to merge commit. Together, they ensure every change in the repository is justified, checked, and traceable back to its original reason.
+
+## Q2. Why did the conflict in Part 4 happen, and how could a team reduce such conflicts?
+The conflict in Part 4 happened because `branch-a` and `branch-b` both branched from the same base commit on `main` and edited the exact same line in `session2/conflict-demo.md` to two different values (`staging` and `production`). Since both branches modified the same line independently, Git could not automatically decide which version to keep and paused the merge for manual resolution. A team can reduce these conflicts by pulling the latest changes from `main` regularly, keeping branches small and short-lived, and coordinating tasks so teammates avoid editing the same lines of a file at the same time.
+
+## Q3. What would be lost if people merged straight into `main` without a pull request?
+Merging directly into `main` without a pull request removes the chance for peer review, making it much easier for bugs, broken formatting, or accidental secrets to enter the main branch. The team also loses the recorded review discussion, inline suggestions, and automated checks that help verify quality before integration. In addition, skipping pull requests weakens traceability because changes are no longer cleanly linked to their Issue, review evidence, and approval history, which makes future maintenance and auditing much harder.
